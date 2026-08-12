@@ -1,0 +1,17 @@
+{
+  "$schema": "./catalog.schema.json",
+  "series": "100-ai-software-experiments",
+  "version": 1,
+  "episodes": [
+    {
+      "episode_id": "EP001",
+      "slug": "pet-clinic-ops-dashboard",
+      "project_name": "宠物医院经营驾驶舱",
+      "status": "design-ready",
+      "demo_path": "demos/ep001-pet-clinic-ops-dashboard",
+      "manifest_path": "content/episodes/EP001/content_manifest.json",
+      "planned_publish_date": "2026-08-15",
+      "decision": "build"
+    }
+  ]
+}
