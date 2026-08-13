@@ -1,0 +1,107 @@
+{
+  "$schema": "../../content_manifest.schema.json",
+  "identity": {
+    "episode_id": "EP001",
+    "project_name": "宠物医院经营驾驶舱",
+    "slug": "pet-clinic-ops-dashboard",
+    "language_base": "zh-CN",
+    "version": "0.1.0",
+    "status": "design-ready",
+    "planned_publish_date": "2026-08-15"
+  },
+  "audience": {
+    "target_user": "单店宠物医院店长或经营者",
+    "industry": "宠物医疗与门店服务",
+    "use_context": "开店后查看今日经营，并处理一笔接诊、结算和库存联动",
+    "team_size": "3–15 人"
+  },
+  "problem": {
+    "pain_point": "接诊、收费和库存数据分散，店长无法快速看清当天经营状态",
+    "old_workflow": "在收费工具、纸单、群聊和表格之间手工核对",
+    "why_now": "AI 降低了单店轻量经营工具的试制成本",
+    "hypothesis": "一个可运行的结算与库存联动 Demo 能引发同类门店的真实需求沟通"
+  },
+  "features": {
+    "core_pages": [
+      { "route": "/", "name": "经营看板" },
+      { "route": "/queue", "name": "今日接诊" },
+      { "route": "/visits/:visitId", "name": "就诊处置" },
+      { "route": "/checkout/:visitId", "name": "结算" },
+      { "route": "/inventory", "name": "库存预警" }
+    ],
+    "demo_flow": [
+      "读取经营看板基线",
+      "选择豆包并开始接诊",
+      "添加两项服务和一项库存商品",
+      "确认收款并持久化结算",
+      "读取库存扣减与低库存预警",
+      "返回看板读取营收与接诊数变化"
+    ],
+    "state_changes": [
+      "VISIT-1007: waiting -> in_progress -> completed",
+      "今日实收: 8920元 -> 9198元",
+      "完成接诊: 18 -> 19",
+      "护理耗材包库存: 6 -> 5",
+      "护理耗材包: normal -> low_stock"
+    ],
+    "out_of_scope": [
+      "登录与权限",
+      "多门店",
+      "真实支付",
+      "采购审批",
+      "AI诊断",
+      "电子病历合规",
+      "外部系统集成"
+    ],
+    "requirements_path": "demos/ep001-pet-clinic-ops-dashboard/docs/requirements.md"
+  },
+  "production": {
+    "start_time": null,
+    "end_time": null,
+    "agent_cost_usd": null,
+    "human_minutes": null,
+    "errors": [],
+    "evidence_status": "not-started"
+  },
+  "media": {
+    "raw_video": [],
+    "best_clips": [],
+    "screenshots": [],
+    "thumbnail_candidates": [],
+    "raw_directory": "raw/EP001",
+    "renders_directory": "renders/EP001"
+  },
+  "story": {
+    "hook": "一家宠物医院，值不值得拥有自己的经营系统？",
+    "conflict": "完整系统太重，但靠表格又看不清当天经营",
+    "turning_point": "先只做一条接诊、结算、库存和看板联动的真实闭环",
+    "result": "一笔结算同时更新收入、接诊数和低库存预警",
+    "big_idea": "以前不值得开发的小需求，现在可以先做出来再决定要不要继续"
+  },
+  "localization": {
+    "do_not_translate_terms": ["EP001", "Blackbox Foundry"],
+    "preferred_terms": {
+      "zh-CN": ["软件普惠", "按需软件", "软件即实验"],
+      "en": ["Software on Demand", "Software as Experiment"]
+    },
+    "cultural_notes": ["英文版本避免直译“月抛型软件”造成低质量联想"]
+  },
+  "business": {
+    "demo_url": null,
+    "offer_type": "idea-to-demo",
+    "cta": "如果你的门店也有一个不值得买大系统的小流程，可以把它发给我。",
+    "lead_tag": "pet-clinic-ops",
+    "delivery_boundary": "演示原型，不用于真实诊疗或医疗决策"
+  },
+  "metrics": {
+    "views": 0,
+    "retention_3s": null,
+    "completion_rate": null,
+    "demo_clicks": 0,
+    "leads": 0,
+    "quotes": 0,
+    "paid_orders": 0,
+    "revenue_cny": 0,
+    "decision": "build"
+  }
+}

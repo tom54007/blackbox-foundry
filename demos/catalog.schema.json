@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackbox-foundry.dev/schemas/catalog.schema.json",
+  "title": "Blackbox Foundry Episode Catalog",
+  "type": "object",
+  "required": ["series", "version", "episodes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "series": { "const": "100-ai-software-experiments" },
+    "version": { "type": "integer", "minimum": 1 },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_id",
+          "slug",
+          "project_name",
+          "status",
+          "demo_path",
+          "manifest_path",
+          "decision"
+        ],
+        "properties": {
+          "episode_id": { "type": "string", "pattern": "^EP[0-9]{3}$" },
+          "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "project_name": { "type": "string", "minLength": 1 },
+          "status": {
+            "enum": [
+              "idea",
+              "requirements-frozen",
+              "design-ready",
+              "building",
+              "demo-ready",
+              "published",
+              "paused",
+              "archived"
+            ]
+          },
+          "demo_path": { "type": "string", "pattern": "^demos/" },
+          "manifest_path": { "type": "string", "pattern": "^content/" },
+          "planned_publish_date": { "type": ["string", "null"], "format": "date" },
+          "decision": { "enum": ["build", "observe", "paid-pilot", "template", "productize", "stop"] }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

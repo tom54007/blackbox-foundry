@@ -1,0 +1,2 @@
+episode_id,project_name,status,published_at,dev_hours,agent_cost_usd,human_minutes,test_pass_rate,views,retention_3s,completion_rate,demo_clicks,leads,quotes,paid_orders,revenue_cny,decision,notes
+EP001,宠物医院经营驾驶舱,design-ready,,,,,,0,,,0,0,0,0,0,build,需求与五页高保真UI已冻结

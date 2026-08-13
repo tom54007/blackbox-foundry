@@ -216,3 +216,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# JavaScript / TypeScript demos
+node_modules/
+.next/
+coverage/
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# OS and editor files
+.DS_Store
+*.swp
+
+# Raw footage and rendered media stay local by default.
+raw/**/*
+!raw/**/
+!raw/**/README.md
+!raw/**/.gitkeep
+renders/**/*
+!renders/**/
+!renders/**/README.md
+!renders/**/.gitkeep
+
+# Keep local UI explorations out of commits; canonical design files omit -draft.
+demos/**/design/*-draft.png
